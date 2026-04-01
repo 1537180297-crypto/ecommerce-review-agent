@@ -1,0 +1,10 @@
+streamlit
+pandas
+langchain-openai
+langchain-community
+langchain-classic
+langchain-experimental
+langchain-core
+faiss-cpu
+dashscope
+tiktoken
