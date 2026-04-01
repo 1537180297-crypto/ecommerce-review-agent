@@ -13,9 +13,12 @@ from langchain_core.tools import Tool
 from langchain_classic.agents import AgentExecutor, create_tool_calling_agent
 
 # ===================== 🔒 核心配置：API Key 封装（仅在此处配置，前端完全不展示） =====================
-# 方式1：直接填写你的阿里云DashScope API Key（推荐测试用）
-# 方式2：系统环境变量读取（生产环境推荐，变量名：DASHSCOPE_API_KEY）
-DASHSCOPE_API_KEY ="sk-db01f142604e42b0926a8bae3f8a9202"
+import os
+try:
+    DASHSCOPE_API_KEY = st.secrets["DASHSCOPE_API_KEY"]
+except Exception:
+    # 兼容本地测试时的环境变量读取
+    DASHSCOPE_API_KEY = os.environ.get("DASHSCOPE_API_KEY", "")
 # 大模型与向量模型配置（无需修改）
 MODEL_NAME = "qwen-plus"
 EMBEDDING_MODEL = "text-embedding-v2"
