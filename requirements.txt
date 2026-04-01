@@ -8,3 +8,4 @@ langchain-core
 faiss-cpu
 dashscope
 tiktoken
+tabulate
