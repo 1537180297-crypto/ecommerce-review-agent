@@ -19,7 +19,7 @@ try:
 except Exception:
     # 兼容本地测试时的环境变量读取
     DASHSCOPE_API_KEY = os.environ.get("DASHSCOPE_API_KEY", "")
-# 大模型与向量模型配置（无需修改）
+# 大模型与向量模型配置
 MODEL_NAME = "qwen-plus"
 EMBEDDING_MODEL = "text-embedding-v2"
 BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -99,7 +99,7 @@ def initialize_agents(dataframe):
     # 组装主管智能体
     tools = [tool_rag, tool_pandas]
     supervisor_prompt = ChatPromptTemplate.from_messages([
-        ("system", "你是顶级的电商评价分析主管。你有两个工具：Review_Text_Search (看买家原话) 和 Data_Statistics_Analysis (算宏观数据)。请根据用户的问题，选择合适的工具给出专业解答。"),
+        ("system", "你是顶级的电商评价分析主管。你手头有两个强大的工具：一个负责精准查阅买家原话（Review_Text_Search），另一个负责宏观数据统计（Data_Statistics_Analysis）。请根据用户的问题，聪明地选择一个或组合使用这两个工具来给出最专业、清晰的解答。"),
         ("human", "{input}"),
         MessagesPlaceholder(variable_name="agent_scratchpad"),
     ])
